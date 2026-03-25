@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Admin</title>
+<style>
+body{background:#0a0f1f;color:white;font-family:sans-serif}
+.card{background:#1a1f3a;margin:10px;padding:10px;border-radius:10px}
+</style>
+</head>
+<body>
+
+<h2>Commandes</h2>
+<div id="list"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js"></script>
+<script>
+const supabaseClient = supabase.createClient("https://japvpkreomrsdtsdmazn.supabase.com","eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9");
+
+async function charger(){
+const {data} = await supabaseClient.from("commandes").select("*");
+
+let html="";
+data.forEach(c=>{
+html+=`<div class="card">
+UID: ${c.uid}<br>
+Nom: ${c.nom}<br>
+Ref: ${c.ref}<br>
+Total: ${c.total}
+</div>`;
+});
+
+document.getElementById("list").innerHTML=html;
+}
+
+charger();
+</script>
+
+</body>
+</html>

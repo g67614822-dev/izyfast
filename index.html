@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IZY FAST TOP UP</title>
+<style>
+body{background:#0a0f1f;color:white;font-family:sans-serif;margin:0}
+header{background:#111;padding:15px;text-align:center;font-size:20px}
+.container{padding:15px}
+.card{background:#1a1f3a;margin:10px 0;padding:15px;border-radius:10px}
+button{background:#00f0ff;border:none;padding:10px;border-radius:5px;color:black;font-weight:bold}
+#panier{background:#111;padding:10px;margin-top:20px}
+input{width:100%;padding:10px;margin:5px 0;border-radius:5px;border:none}
+</style>
+</head>
+<body>
+
+<header>🔥 IZY FAST TOP UP 🔥</header>
+<div class="container" id="products"></div>
+
+<div id="panier">
+<h3>🛒 Panier</h3>
+<div id="cart"></div>
+<p>Total: <span id="total">0</span> Ar</p>
+
+<h3>Paiement</h3>
+<p>0347871139 - Josiane</p>
+
+<input id="uid" placeholder="UID Free Fire">
+<input id="nom" placeholder="Pseudo">
+<input id="ref" placeholder="Référence transaction">
+
+<button onclick="commander()">Commander</button>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js"></script>
+<script>
+const supabaseClient = supabase.createClient("https://japvpkreomrsdtsdmazn.supabase.com","eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9");
+
+const produits = [
+{name:"120💎", prix:3500},
+{name:"200💎", prix:4400},
+{name:"350💎", prix:6400},
+{name:"100+10💎", prix:4900},
+{name:"200+20💎", prix:9500},
+{name:"500+50💎", prix:25000},
+{name:"1000+100💎", prix:49000},
+{name:"Weekly", prix:11500},
+{name:"Monthly", prix:49900}
+];
+
+let panier=[];
+
+function afficherProduits(){
+let html="";
+produits.forEach((p,i)=>{
+html+=`<div class="card">
+${p.name} - ${p.prix} Ar
+<br><button onclick="ajouter(${i})">Ajouter</button>
+</div>`;
+});
+document.getElementById("products").innerHTML=html;
+}
+
+function ajouter(i){panier.push(produits[i]);afficherPanier();}
+
+function afficherPanier(){
+let html="";let total=0;
+panier.forEach(p=>{html+=`<p>${p.name} - ${p.prix}</p>`;total+=p.prix;});
+document.getElementById("cart").innerHTML=html;
+document.getElementById("total").innerText=total;
+}
+
+async function commander(){
+let uid=document.getElementById("uid").value;
+let nom=document.getElementById("nom").value;
+let ref=document.getElementById("ref").value;
+let total=document.getElementById("total").innerText;
+
+const {error} = await supabaseClient.from("commandes").insert([{uid, nom, ref, total}]);
+
+if(error){alert("Erreur");}else{alert("Commande envoyée !");}
+}
+
+afficherProduits();
+</script>
+
+</body>
+</html>
